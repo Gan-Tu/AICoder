@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   try {
     const { userPrompt } = await request.json();
 
-    const completion = await openai.beta.chat.completions.parse({
+    const completion = await openai.chat.completions.parse({
       model: "gpt-4o-mini",
       messages: [
         { role: "system", content: "You are a helpful assistant that can execute python code in a Jupyter notebook. Only respond with the code to be executed and nothing else. Strip backticks in code blocks. **IMPORTANT**: if any python packages imported do not come with python shell by default, list each package name on its own in the `packages` output format." },
